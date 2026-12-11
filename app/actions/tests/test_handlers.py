@@ -450,3 +450,9 @@ async def test_action_read_observations_per_collar_rearms_backoff_on_empty_fetch
     ]
     assert len(backoff_calls) == 1
     assert 76000 <= backoff_calls[0].kwargs["ttl_seconds"] <= 96000
+
+
+def test_type_description_defaults_to_the_portal_text():
+    from app import settings
+
+    assert settings.INTEGRATION_TYPE_DESCRIPTION == "Animal locations from Savannah Tracking collars."
